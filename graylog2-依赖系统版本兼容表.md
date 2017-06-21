@@ -1,5 +1,5 @@
 graylog2系统架构还是比较合理的，扩展性也很好，比elk人性，操作特别简单。
-这里总结一下graylog2(v2.2.3)的安装。
+这里总结一下## ## graylog2(v2.2.3)的安装。
 
 graylog2是一个实例，类似es的一个node的角色，多个node可以组成集群。
 
@@ -13,7 +13,7 @@ graylog2实际上变成了es的gateway，控制流和数据流都将通过这个
 
 graylog2的安装：
 
-安装前的要求：
+### ### 安装前的要求：
 
 Some modern Linux distribution (Debian Linux, Ubuntu Linux, or CentOS recommended)
 Elasticsearch 2.x (2.1.0 or later)
@@ -24,7 +24,7 @@ http://docs.graylog.org/en/2.2/pages/configuration/elasticsearch.html
 
 graylog2版本2.2.0-2.2.3选用2.4.4版本的es。
 
-1、mongodb的安装
+### ### ******1、mongodb的安装******
 下载mongodb-linux-x86_64-rhel62-3.5.8.tgz
 
 mongodb单点有元数据丢失的风险，官网推荐mongodb集群模式，同时打开数据复制功能。
@@ -39,51 +39,16 @@ mongodb单点有元数据丢失的风险，官网推荐mongodb集群模式，同
 
 cd mongodb-linux-x86_64-rhel62-3.5.8
 
-bin/mongod -dbpath=./data/ -logpath=./logs/mongod.log --fork --replSet "rs0" -bind_ip=192.168.3.16x
+******### ### bin/mongod -dbpath=./data/ -logpath=./logs/mongod.log --fork --replSet "rs0" -bind_ip=192.168.3.16x******
 
 三个节点均执行完毕之后，任选一个mongodb节点，注意，只选择一个，bin/mongo登陆之后，执行
-rs.initiate()
+******rs.initiate()******
 然后执行
-rs.conf()
+******rs.conf()******
 返回结果：
-{
-	"_id" : "rs0",
-	"version" : 1,
-	"protocolVersion" : NumberLong(1),
-	"members" : [
-		{
-			"_id" : 0,
-			"host" : "cdh3-161:27017",
-			"arbiterOnly" : false,
-			"buildIndexes" : true,
-			"hidden" : false,
-			"priority" : 1,
-			"tags" : {
-
-			},
-			"slaveDelay" : NumberLong(0),
-			"votes" : 1
-		}
-	],
-	"settings" : {
-		"chainingAllowed" : true,
-		"heartbeatIntervalMillis" : 2000,
-		"heartbeatTimeoutSecs" : 10,
-		"electionTimeoutMillis" : 10000,
-		"catchUpTimeoutMillis" : -1,
-		"getLastErrorModes" : {
-
-		},
-		"getLastErrorDefaults" : {
-			"w" : 1,
-			"wtimeout" : 0
-		},
-		"replicaSetId" : ObjectId("5949e9dbee5c0eda66147a72")
-	}
-}
 在这个节点上面添加其它两个实例
-rs.add("192.168.3.162")
-rs.add("192.168.3.163")
+******rs.add("192.168.3.162")******
+******rs.add("192.168.3.163")******
 执行rs.status()
 这样mongo就准备好了。
 
